@@ -39,8 +39,8 @@
 using android::modprobe::CanonicalizeModulePath;
 
 Modprobe::Modprobe(const std::vector<std::string>& base_paths, const std::string load_file,
-                   bool use_blocklist)
-    : Modprobe(ModuleConfig::Parse(base_paths, load_file), use_blocklist) {}
+                   bool use_blocklist, bool disable_external_ports)
+    : Modprobe(ModuleConfig::Parse(base_paths, load_file, disable_external_ports), use_blocklist) {}
 
 Modprobe::Modprobe(ModuleConfig config, bool use_blocklist)
     : module_aliases_(std::move(config.module_aliases)),
