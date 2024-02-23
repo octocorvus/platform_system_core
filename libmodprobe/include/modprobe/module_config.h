@@ -26,7 +26,8 @@ class ModuleConfig {
   public:
     // Parses the config from the files in `base_paths` directory.
     static ModuleConfig Parse(const std::vector<std::string>& base_paths,
-                              const std::string& load_file = "modules.load");
+                              const std::string& load_file = "modules.load",
+                              bool disable_external_ports = false);
     ModuleConfig(ModuleConfig&&) = default;
 
     // Hard dependencies. Parsed from the modules.dep file.
