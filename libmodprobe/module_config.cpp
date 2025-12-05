@@ -58,8 +58,8 @@ ModuleConfig ModuleConfig::Parse(const std::vector<std::string>& base_paths,
     config.ParseKernelCmdlineOptions();
 
     if (disable_external_ports) {
-        AddOption("tcpci_max77759", "disable_cc_toggling_by_default", "1");
-        AddOption("pogo_transport", "charging_only_by_default", "1");
+        config.AddOption("tcpci_max77759", "disable_cc_toggling_by_default", "1");
+        config.AddOption("pogo_transport", "charging_only_by_default", "1");
     }
 
     return config;
